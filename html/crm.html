@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خدمة العملاء والحجوزات | عيادات كيان التخصصية</title>
+    <meta name="theme-color" content="#0f1f38" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-badge">K</div>
+          <div>
+            <h2>عيادات كيان</h2>
+            <span>قسم خدمة العملاء</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="crm.html" class="nav-link active">
+            <span class="nav-icon">📞</span>
+            <span>خدمة العملاء والحجوزات</span>
+          </a>
+          <a href="secretary.html" class="nav-link">
+            <span class="nav-icon">🗂️</span>
+            <span>إدارة الفرع (السكرتارية)</span>
+          </a>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>تقارير الـ KPI والمدير العام</span>
+          </a>
+          <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>الأطباء والإعدادات</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-name" id="sidebarUserName">خدمة العملاء</div>
+            <div class="user-role" id="sidebarUserRole">جاري التحميل...</div>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div>
+              <h1>قسم خدمة العملاء وحجوزات الكشف</h1>
+              <div class="topbar-subtitle">تسجيل الحجز: الاسم · الهاتف · العنوان · د/ مين · يوم إيه · الساعة كام · حضر ولا لا</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <button type="button" class="btn-primary btn-sm" id="openNewBookingBtn" data-write-only="true">+ حجز كشف جديد</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <section class="kpi-grid" id="crmKpiGrid"></section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3>سجل حجوزات خدمة العملاء</h3>
+              <div class="toolbar">
+                <input type="text" id="crmSearch" class="search-input" placeholder="ابحث بالاسم أو الهاتف أو العنوان..." />
+                <select id="crmBranchFilter">
+                  <option value="">كل الفروع</option>
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                </select>
+                <select id="crmAttendedFilter">
+                  <option value="">كل الحالات</option>
+                  <option value="لم يحضر بعد">لم يحضر بعد</option>
+                  <option value="حضر">حضر</option>
+                  <option value="لم يحضر">لم يحضر</option>
+                  <option value="مؤجل">مؤجل</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم المريض</th>
+                    <th>رقم الهاتف</th>
+                    <th>العنوان</th>
+                    <th>الفرع</th>
+                    <th>حجز كشف مع</th>
+                    <th>يوم إيه / التاريخ</th>
+                    <th>الساعة كام</th>
+                    <th>حضر ولا لا</th>
+                    <th>واتساب / إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="crmTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- نافذة تسجيل حجز خدمة العملاء -->
+    <div class="modal-backdrop" id="crmBookingModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>تسجيل حجز كشف جديد</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="crmBookingForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cbName">اسم المريض</label>
+                <input type="text" id="cbName" required />
+              </div>
+              <div class="form-group">
+                <label for="cbPhone">رقم الهاتف</label>
+                <input type="tel" id="cbPhone" placeholder="010xxxxxxxx" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="cbAddress">العنوان</label>
+                <input type="text" id="cbAddress" placeholder="مثال: طنطا - شارع البحر" required />
+              </div>
+              <div class="form-group">
+                <label for="cbBranch">الفرع</label>
+                <select id="cbBranch" required>
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cbDoctor">حجز كشف مع د/ مين</label>
+                <select id="cbDoctor" required></select>
+              </div>
+              <div class="form-group">
+                <label for="cbDate">يوم إيه (التاريخ)</label>
+                <input type="date" id="cbDate" required />
+              </div>
+              <div class="form-group">
+                <label for="cbTime">الساعة كام</label>
+                <input type="time" id="cbTime" value="16:00" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="cbAttended">حضر ولا لا</label>
+                <select id="cbAttended">
+                  <option value="لم يحضر بعد">لم يحضر بعد</option>
+                  <option value="حضر">حضر</option>
+                  <option value="لم يحضر">لم يحضر</option>
+                  <option value="مؤجل">مؤجل</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ الحجز</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-sync.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/crm.js"></script>
+    <script src="../js/pwa.js"></script>
+  </body>
+</html>

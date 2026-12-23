@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الإعدادات وإدارة الأطباء | عيادات كيان التخصصية</title>
+    <meta name="theme-color" content="#0f1f38" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-badge">K</div>
+          <div>
+            <h2>عيادات كيان</h2>
+            <span>Kayan Medical Hub</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>لوحة التحكم والـ KPI</span>
+          </a>
+          <a href="patient.html" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span>المرضى والجلسات</span>
+          </a>
+          <a href="patient.html?tab=sessions" class="nav-link">
+            <span class="nav-icon">🥗</span>
+            <span>التغذية العلاجية والجلسات</span>
+          </a>
+          <a href="doctor.html" class="nav-link">
+            <span class="nav-icon">🩺</span>
+            <span>بوابة الطبيب</span>
+          </a>
+          <a href="settings.html" class="nav-link active">
+            <span class="nav-icon">⚙️</span>
+            <span>الإعدادات والأطباء</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-name" id="sidebarUserName">المدير العام</div>
+            <div class="user-role" id="sidebarUserRole">جاري التحميل...</div>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div>
+              <h1>إعدادات النظام وإدارة الأطباء والفروع</h1>
+              <div class="topbar-subtitle">تحكم كامل للمدير العام في إضافة الدكاترة وتحديد تخصص كل دكتور ودوره في كل فرع</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <button type="button" class="btn-primary btn-sm" id="addDoctorBtn">+ إضافة دكتور جديد</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div id="settingsAccessNotice"></div>
+
+          <!-- إحصائيات سريعة للأطباء -->
+          <section class="kpi-grid" id="settingsKpiGrid"></section>
+
+          <!-- جدول الأطباء وإعدادات الفروع -->
+          <section class="card">
+            <div class="card-header">
+              <h3>قائمة الأطباء وتوزيعهم على الفروع</h3>
+              <div class="toolbar">
+                <input type="text" id="settingsSearch" class="search-input" placeholder="ابحث باسم الدكتور أو التخصص..." />
+                <select id="settingsBranchFilter">
+                  <option value="">كل الفروع</option>
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                </select>
+                <select id="settingsRoleFilter">
+                  <option value="">كل التخصصات</option>
+                  <option value="كشف علاج طبيعي">كشف علاج طبيعي</option>
+                  <option value="كشف مخ وأعصاب وعمود فقري">كشف مخ وأعصاب وعمود فقري</option>
+                  <option value="كشف عظام">كشف عظام</option>
+                  <option value="تغذية علاجية (كشف وجلسات)">تغذية علاجية (كشف وجلسات)</option>
+                  <option value="أخصائي علاج طبيعي (جلسات)">أخصائي علاج طبيعي (جلسات)</option>
+                  <option value="كشف وجلسات علاج طبيعي">كشف وجلسات علاج طبيعي</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم الطبيب</th>
+                    <th>التخصص الأساسي</th>
+                    <th>الفروع والتخصص في كل فرع</th>
+                    <th>الهاتف</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="settingsDoctorsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- النسخ الاحتياطي وإدارة البيانات -->
+          <section class="card">
+            <div class="card-header">
+              <h3>النسخ الاحتياطي وإعدادات البيانات</h3>
+            </div>
+            <div class="card-body">
+              <div class="quick-actions">
+                <button type="button" class="btn-outline" id="settingsExportBtn">⬇ تحميل نسخة احتياطية كاملة (JSON)</button>
+                <button type="button" class="btn-gold" id="resetDoctorsBtn">↺ إعادة ضبط قائمة الـ 11 طبيب الأساسية</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- نافذة إضافة / تعديل طبيب وتحديد فروعه وتخصصه في كل فرع -->
+    <div class="modal-backdrop" id="settingsDoctorModal">
+      <div class="modal" style="max-width: 640px;">
+        <div class="modal-header">
+          <h3 id="settingsDoctorModalTitle">إضافة طبيب جديد</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="settingsDoctorForm">
+          <input type="hidden" id="sDocId" />
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="sDocName">اسم الطبيب</label>
+                <input type="text" id="sDocName" placeholder="مثال: د/ حسام حسن" required />
+              </div>
+              <div class="form-group">
+                <label for="sDocPhone">رقم الهاتف (اختياري)</label>
+                <input type="tel" id="sDocPhone" placeholder="010xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label for="sDocField">المجال</label>
+                <select id="sDocField" required>
+                  <option value="كشف">كشف</option>
+                  <option value="جلسات">جلسات</option>
+                  <option value="كشف وجلسات">كشف وجلسات</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sDocRole">التخصص</label>
+                <select id="sDocRole" required>
+                  <option value="كشف علاج طبيعي">كشف علاج طبيعي</option>
+                  <option value="كشف مخ وأعصاب وعمود فقري">كشف مخ وأعصاب وعمود فقري</option>
+                  <option value="كشف عظام">كشف عظام</option>
+                  <option value="تغذية علاجية (كشف وجلسات)">تغذية علاجية (كشف وجلسات)</option>
+                  <option value="أخصائي علاج طبيعي (جلسات)">أخصائي علاج طبيعي (جلسات)</option>
+                  <option value="كشف وجلسات علاج طبيعي">كشف وجلسات علاج طبيعي</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sDocActive">الحالة</label>
+                <select id="sDocActive">
+                  <option value="true">نشط</option>
+                  <option value="false">غير نشط (إخفاء من القوائم)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>الفروع التي يعمل بها الطبيب (مع إمكانية تخصيص الدور لكل فرع):</label>
+                <div id="branchAssignContainer" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+                <small style="color:#64748b;display:block;margin-top:6px;">
+                  مثال: يمكن اختيار أن يعمل الطبيب «جلسات» في فرع، و«كشف وجلسات علاج طبيعي» في فرع آخر مثل فرع بسيون.
+                </small>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ إعدادات الطبيب</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-sync.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/pwa.js"></script>
+  </body>
+</html>

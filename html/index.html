@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="نظام إدارة عيادات كيان التخصصية - Kayan Medical Hub" />
+    <title>تسجيل الدخول | عيادات كيان التخصصية</title>
+    <meta name="theme-color" content="#0f1f38" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-card">
+      <div class="logo-badge">K</div>
+      <h1>عيادات كيان التخصصية</h1>
+      <p class="subtitle">Kayan Medical Hub - نظام إدارة الفروع</p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="name@kayan.local"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginBtn">
+          دخول للسيستم
+        </button>
+      </form>
+
+      <div id="alertBox" class="alert"></div>
+    </div>
+
+    <!-- مكتبة Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-sync.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/pwa.js"></script>
+  </body>
+</html>

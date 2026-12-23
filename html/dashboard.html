@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة المدير العام والـ KPI | عيادات كيان التخصصية</title>
+    <meta name="theme-color" content="#0f1f38" />
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      .bar-track {
+        width: 100%;
+        height: 10px;
+        background: #eef2f6;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--kayan-navy) 0%, var(--kayan-gold) 100%);
+      }
+      .bar-fill.nutrition { background: var(--nutrition); }
+      .bar-fill.success { background: var(--success); }
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .bar-row {
+        margin-bottom: 12px;
+      }
+      .bar-row-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--kayan-navy);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-badge">K</div>
+          <div>
+            <h2>عيادات كيان</h2>
+            <span>لوحة المدير العام</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link active">
+            <span class="nav-icon">📊</span>
+            <span>KPI وتقارير الفروع</span>
+          </a>
+          <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>إضافة وإدارة الأطباء</span>
+          </a>
+          <a href="secretary.html" class="nav-link">
+            <span class="nav-icon">🗂️</span>
+            <span>مراقبة السكرتارية</span>
+          </a>
+          <a href="crm.html" class="nav-link">
+            <span class="nav-icon">📞</span>
+            <span>مراقبة خدمة العملاء</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-name" id="sidebarUserName">المدير العام</div>
+            <div class="user-role" id="sidebarUserRole">جاري التحميل...</div>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div>
+              <h1>لوحة المدير العام — KPI وتحليل البيانات</h1>
+              <div class="topbar-subtitle" id="todayDateLabel">مقارنة الأربع فروع · مقارنة الدكاترة · تقارير الأداء</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <select id="periodFilter" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700;">
+              <option value="today">اليوم</option>
+              <option value="week">آخر 7 أيام</option>
+              <option value="month">هذا الشهر</option>
+              <option value="all" selected>كل الفترة</option>
+            </select>
+            <button type="button" class="btn-outline btn-sm" onclick="window.print()">🖨 طباعة التقرير</button>
+            <button type="button" class="btn-gold btn-sm" id="exportCsvBtn">⬇ تصدير CSV</button>
+            <button type="button" class="btn-outline btn-sm" id="exportBackupBtn">⬇ JSON</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <!-- مؤشرات الأداء الرئيسية KPI -->
+          <section class="kpi-grid" id="kpiGrid"></section>
+
+          <!-- التحليل البصري السريع -->
+          <section class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>مقارنة دخل الأربع فروع</h3>
+              </div>
+              <div class="card-body" id="branchesChartBody"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>توزيع الإيرادات حسب القسم</h3>
+              </div>
+              <div class="card-body" id="servicesChartBody"></div>
+            </div>
+          </section>
+
+          <!-- جدول مقارنة الأربع فروع -->
+          <section class="card">
+            <div class="card-header">
+              <h3>تقرير مقارنة الأربع فروع التفصيلي</h3>
+              <span class="badge badge-branch">المهندسين · طنطا · كفر الزيات · بسيون</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الفرع</th>
+                    <th>الكشوفات</th>
+                    <th>الجلسات</th>
+                    <th>التغذية</th>
+                    <th>الباكدجات</th>
+                    <th>إجمالي الدخل</th>
+                    <th>المصروفات</th>
+                    <th>الصافي</th>
+                    <th>الحصة من الدخل</th>
+                  </tr>
+                </thead>
+                <tbody id="branchComparisonBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- جدول مقارنة الدكاترة -->
+          <section class="card">
+            <div class="card-header">
+              <h3>مقارنة الدكاترة (الكشوفات · الجلسات · الدخل المادي)</h3>
+              <div class="toolbar">
+                <select id="docAnalyticsBranchFilter">
+                  <option value="">كل الفروع</option>
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                </select>
+                <a href="settings.html" class="btn-primary btn-sm">+ إضافة / إدارة دكتور</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الترتيب</th>
+                    <th>اسم الطبيب</th>
+                    <th>المجال / التخصص</th>
+                    <th>عدد الكشوفات</th>
+                    <th>عدد الجلسات</th>
+                    <th>إجمالي الحالات</th>
+                    <th>الدخل المادي</th>
+                    <th>الأداء النسبي</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorAnalyticsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-sync.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/pwa.js"></script>
+  </body>
+</html>
