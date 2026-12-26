@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الأطباء وبوابة الطبيب | عيادات كيان التخصصية</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-badge">K</div>
+          <div>
+            <h2>عيادات كيان</h2>
+            <span>Kayan Medical Hub</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>لوحة التحكم والـ KPI</span>
+          </a>
+          <a href="patient.html" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span>المرضى والجلسات</span>
+          </a>
+          <a href="patient.html?tab=sessions" class="nav-link">
+            <span class="nav-icon">🥗</span>
+            <span>التغذية العلاجية والجلسات</span>
+          </a>
+          <a href="doctor.html" class="nav-link active">
+            <span class="nav-icon">🩺</span>
+            <span>الأطباء وبوابة الطبيب</span>
+          </a>
+          <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>الإعدادات والأطباء</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-name" id="sidebarUserName">الطبيب المعالج</div>
+            <div class="user-role" id="sidebarUserRole">جاري التحميل...</div>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div>
+              <h1>إدارة الأطباء وبوابة الطبيب</h1>
+              <div class="topbar-subtitle">يدعم عدد غير محدود من دكاترة الكشوفات، الجلسات، والتغذية العلاجية</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <button type="button" class="btn-primary btn-sm" id="openDoctorModalBtn" data-write-only="true">+ إضافة دكتور</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div id="readonlyBannerSlot"></div>
+
+          <section class="kpi-grid" id="doctorKpiGrid"></section>
+
+          <section class="card">
+            <div class="tabs">
+              <button type="button" class="tab-btn active" data-tab="queueTab">جدول الحالات والكشوفات</button>
+              <button type="button" class="tab-btn" data-tab="directoryTab">دليل الأطباء وتوزيع المهام</button>
+            </div>
+
+            <!-- تبويب جدول الحالات -->
+            <div class="tab-panel active" id="queueTab">
+              <div class="card-body">
+                <div class="toolbar">
+                  <input type="date" id="doctorDateFilter" />
+                  <select id="doctorNameFilter">
+                    <option value="">كل الأطباء</option>
+                  </select>
+                  <select id="doctorBranchFilter">
+                    <option value="">كل الفروع</option>
+                    <option value="المهندسين">المهندسين</option>
+                    <option value="طنطا">طنطا</option>
+                    <option value="كفر الزيات">كفر الزيات</option>
+                    <option value="بسيون">بسيون</option>
+                  </select>
+                  <select id="doctorTypeFilter">
+                    <option value="">كل الأنواع</option>
+                    <option value="كشف جديد">كشف جديد</option>
+                    <option value="إعادة كشف">إعادة كشف</option>
+                    <option value="جلسة علاج طبيعي">جلسة علاج طبيعي</option>
+                    <option value="جلسة تغذية علاجية">جلسة تغذية علاجية</option>
+                    <option value="متابعة باقة">متابعة باقة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>كود المريض</th>
+                      <th>المريض</th>
+                      <th>الطبيب</th>
+                      <th>الفرع</th>
+                      <th>النوع</th>
+                      <th>الموعد</th>
+                      <th>الملاحظات الطبية</th>
+                      <th>الحالة والإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="doctorQueueBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- تبويب دليل وإدارة الأطباء -->
+            <div class="tab-panel" id="directoryTab">
+              <div class="card-body">
+                <div class="toolbar">
+                  <input type="text" id="dirSearch" class="search-input" placeholder="ابحث باسم الدكتور..." />
+                  <select id="dirRoleFilter">
+                    <option value="">كل التخصصات</option>
+                    <option value="كشوفات">كشوفات</option>
+                    <option value="جلسات علاج طبيعي">جلسات علاج طبيعي</option>
+                    <option value="تغذية علاجية">تغذية علاجية</option>
+                    <option value="كشوفات وجلسات">كشوفات وجلسات</option>
+                  </select>
+                  <select id="dirBranchFilter">
+                    <option value="">كل الفروع</option>
+                    <option value="المهندسين">المهندسين</option>
+                    <option value="طنطا">طنطا</option>
+                    <option value="كفر الزيات">كفر الزيات</option>
+                    <option value="بسيون">بسيون</option>
+                    <option value="كل الفروع">يعمل بكل الفروع</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>اسم الطبيب / الأخصائي</th>
+                      <th>الدور / التخصص</th>
+                      <th>الفرع</th>
+                      <th>حالات اليوم</th>
+                      <th>الهاتف</th>
+                      <th>الحالة</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="doctorsDirectoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- نافذة تدوين الملاحظات الطبية -->
+    <div class="modal-backdrop" id="clinicalModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>تحديث الحالة والملاحظات الطبية</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="clinicalForm">
+          <input type="hidden" id="clinicalSessionId" />
+          <div class="modal-body">
+            <p id="clinicalPatientTitle" style="font-weight:800;color:#0f1f38;margin-bottom:14px;"></p>
+            <div class="form-group">
+              <label for="clinicalStatus">حالة الجلسة</label>
+              <select id="clinicalStatus">
+                <option value="مجدولة">مجدولة</option>
+                <option value="مكتملة">مكتملة</option>
+                <option value="ملغاة">ملغاة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="clinicalNotes">ملاحظات الطبيب / خطة التغذية العلاجية</label>
+              <textarea id="clinicalNotes" rows="4" placeholder="اكتب التشخيص أو التقدم أو ملاحظات InBody والنظام الغذائي..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ التحديث</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- نافذة إضافة / تعديل طبيب -->
+    <div class="modal-backdrop" id="doctorModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="doctorModalTitle">إضافة طبيب / أخصائي جديد</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="doctorForm">
+          <input type="hidden" id="editDoctorId" />
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="docName">اسم الطبيب / الأخصائي</label>
+                <input type="text" id="docName" placeholder="مثال: د. محمد علي" required />
+              </div>
+              <div class="form-group">
+                <label for="docRole">الدور / التخصص</label>
+                <select id="docRole" required>
+                  <option value="كشوفات">كشوفات</option>
+                  <option value="جلسات علاج طبيعي">جلسات علاج طبيعي</option>
+                  <option value="تغذية علاجية">تغذية علاجية</option>
+                  <option value="كشوفات وجلسات">كشوفات وجلسات</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="docBranch">الفرع الأساسي</label>
+                <select id="docBranch" required>
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                  <option value="كل الفروع">كل الفروع</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="docPhone">رقم الهاتف (اختياري)</label>
+                <input type="tel" id="docPhone" placeholder="010xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label for="docActive">الحالة</label>
+                <select id="docActive">
+                  <option value="true">نشط</option>
+                  <option value="false">غير نشط</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ بيانات الطبيب</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/doctor.js"></script>
+  </body>
+</html>

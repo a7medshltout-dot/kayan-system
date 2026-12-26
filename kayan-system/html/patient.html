@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المرضى والجلسات | عيادات كيان التخصصية</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-badge">K</div>
+          <div>
+            <h2>عيادات كيان</h2>
+            <span>Kayan Medical Hub</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>لوحة التحكم والـ KPI</span>
+          </a>
+          <a href="patient.html" class="nav-link active">
+            <span class="nav-icon">👥</span>
+            <span>المرضى والجلسات</span>
+          </a>
+          <a href="patient.html?tab=sessions" class="nav-link">
+            <span class="nav-icon">🥗</span>
+            <span>التغذية العلاجية والجلسات</span>
+          </a>
+          <a href="doctor.html" class="nav-link">
+            <span class="nav-icon">🩺</span>
+            <span>بوابة الطبيب</span>
+          </a>
+          <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>الإعدادات والأطباء</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-name" id="sidebarUserName">مستخدم كيان</div>
+            <div class="user-role" id="sidebarUserRole">جاري التحميل...</div>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div>
+              <h1>سجل المرضى والجلسات</h1>
+              <div class="topbar-subtitle">توليد كود المريض تلقائياً (KY-0001) ودعم جلسات التغذية العلاجية</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <button type="button" class="btn-primary btn-sm" id="openPatientModalBtn" data-write-only="true">+ مريض جديد</button>
+            <button type="button" class="btn-nutrition btn-sm" id="openNutritionModalBtn" data-write-only="true">+ جلسة تغذية</button>
+            <button type="button" class="btn-gold btn-sm" id="openSessionModalBtn" data-write-only="true">+ تسجيل جلسة / كشف</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div id="readonlyBannerSlot"></div>
+
+          <section class="card">
+            <div class="tabs">
+              <button type="button" class="tab-btn active" data-tab="patientsTab">سجل المرضى الموحد</button>
+              <button type="button" class="tab-btn" data-tab="sessionsTab">الكشوفات والجلسات والتغذية</button>
+            </div>
+
+            <!-- تبويب المرضى -->
+            <div class="tab-panel active" id="patientsTab">
+              <div class="card-body">
+                <div class="toolbar">
+                  <input type="text" id="patientSearch" class="search-input" placeholder="ابحث بالاسم أو الهاتف أو الكود (KY-...)..." />
+                  <select id="patientBranchFilter">
+                    <option value="">كل الفروع</option>
+                    <option value="المهندسين">المهندسين</option>
+                    <option value="طنطا">طنطا</option>
+                    <option value="كفر الزيات">كفر الزيات</option>
+                    <option value="بسيون">بسيون</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>كود المريض</th>
+                      <th>اسم المريض</th>
+                      <th>رقم الهاتف</th>
+                      <th>الفرع</th>
+                      <th>الطبيب المتابع</th>
+                      <th>تاريخ التسجيل</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="patientsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- تبويب الجلسات -->
+            <div class="tab-panel" id="sessionsTab">
+              <div class="card-body">
+                <div class="toolbar">
+                  <input type="text" id="sessionSearch" class="search-input" placeholder="ابحث باسم المريض أو الهاتف أو الكود..." />
+                  <select id="sessionTypeFilter">
+                    <option value="">كل الأنواع</option>
+                    <option value="كشف جديد">كشف جديد</option>
+                    <option value="إعادة كشف">إعادة كشف</option>
+                    <option value="جلسة علاج طبيعي">جلسة علاج طبيعي</option>
+                    <option value="جلسة تغذية علاجية">جلسة تغذية علاجية</option>
+                    <option value="متابعة باقة">متابعة باقة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>الكود</th>
+                      <th>المريض / الهاتف</th>
+                      <th>الفرع</th>
+                      <th>النوع</th>
+                      <th>التاريخ / الوقت</th>
+                      <th>السعر</th>
+                      <th>المدفوع</th>
+                      <th>الحالة</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- نافذة إضافة / تعديل مريض -->
+    <div class="modal-backdrop" id="patientModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="patientModalTitle">تسجيل مريض جديد</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="patientForm">
+          <input type="hidden" id="editPatientId" />
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="patientCodePreview">كود المريض (تلقائي)</label>
+                <input type="text" id="patientCodePreview" readonly style="background:#f1f5f9;font-weight:800;direction:ltr;text-align:right;" />
+              </div>
+              <div class="form-group">
+                <label for="patientBranch">الفرع</label>
+                <select id="patientBranch">
+                  <option value="المهندسين">المهندسين</option>
+                  <option value="طنطا">طنطا</option>
+                  <option value="كفر الزيات">كفر الزيات</option>
+                  <option value="بسيون">بسيون</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="patientName">اسم المريض</label>
+                <input type="text" id="patientName" required />
+              </div>
+              <div class="form-group">
+                <label for="patientPhone">رقم الهاتف</label>
+                <input type="tel" id="patientPhone" placeholder="010xxxxxxxx" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="patientDoctor">الطبيب / الأخصائي المتابع</label>
+                <select id="patientDoctor">
+                  <option value="">— اختر الطبيب —</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="patientNotes">ملاحظات مختصرة</label>
+                <textarea id="patientNotes" placeholder="أي ملاحظات أساسية عن الحالة..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ البيانات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- نافذة تسجيل جلسة / كشف / تغذية -->
+    <div class="modal-backdrop" id="sessionModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>تسجيل كشف / جلسة جديدة</h3>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+        <form id="sessionForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="sessionPatientId">المريض</label>
+                <select id="sessionPatientId" required></select>
+              </div>
+              <div class="form-group">
+                <label for="sessionType">نوع الخدمة / الجلسة</label>
+                <select id="sessionType" required>
+                  <option value="كشف جديد">كشف جديد</option>
+                  <option value="إعادة كشف">إعادة كشف</option>
+                  <option value="جلسة علاج طبيعي">جلسة علاج طبيعي</option>
+                  <option value="جلسة تغذية علاجية">جلسة تغذية علاجية</option>
+                  <option value="متابعة باقة">متابعة باقة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sessionDoctor">الطبيب / الأخصائي</label>
+                <select id="sessionDoctor">
+                  <option value="">— اختر الطبيب —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sessionDate">التاريخ</label>
+                <input type="date" id="sessionDate" required />
+              </div>
+              <div class="form-group">
+                <label for="sessionTime">الوقت</label>
+                <input type="time" id="sessionTime" />
+              </div>
+              <div class="form-group">
+                <label for="sessionPrice">السعر (ج.م)</label>
+                <input type="number" id="sessionPrice" min="0" value="300" required />
+              </div>
+              <div class="form-group">
+                <label for="sessionPaid">المدفوع (ج.م)</label>
+                <input type="number" id="sessionPaid" min="0" value="300" required />
+              </div>
+              <div class="form-group full-width">
+                <label for="sessionStatus">الحالة</label>
+                <select id="sessionStatus">
+                  <option value="مجدولة">مجدولة</option>
+                  <option value="مكتملة">مكتملة</option>
+                  <option value="ملغاة">ملغاة</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="sessionNotes">ملاحظات</label>
+                <textarea id="sessionNotes" placeholder="تفاصيل الجلسة أو التغذية العلاجية..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" data-close-modal>إلغاء</button>
+            <button type="submit" class="btn-primary">حفظ الجلسة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/patient.js"></script>
+  </body>
+</html>
